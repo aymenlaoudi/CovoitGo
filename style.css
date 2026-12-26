@@ -1,0 +1,17 @@
+* { font-family: 'Inter', sans-serif; }
+body { background-color: #F8FAFC; }
+.card-shadow { box-shadow: 0 4px 20px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.03); }
+.transition-all { transition: all 0.2s ease; }
+.hover-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08); }
+.sidebar-active { background-color: #DCFCE7; color: #15803D; font-weight: 600; }
+.toast { position: fixed; bottom: 24px; right: 24px; z-index: 9999; animation: slideIn 0.3s ease; }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+.star-filled { color: #F59E0B; fill: #F59E0B; }
+.star-empty { color: #D1D5DB; }
+.modal-backdrop { background: rgba(0,0,0,0.4); backdrop-filter: blur(2px); }
+input:focus, select:focus, textarea:focus { outline: 2px solid #15803D; outline-offset: 1px; }
+.status-badge { font-size: 0.75rem; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 500; }
+.status-pending { background: #FEF3C7; color: #B45309; }
+.status-confirmed { background: #DCFCE7; color: #15803D; }
+.status-cancelled { background: #FEE2E2; color: #B91C1C; }
+.status-completed { background: #DBEAFE; color: #1D4ED8; }
