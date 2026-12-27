@@ -1,60 +1,21 @@
-<?php
-require_once "src/db.php";
-$conn = getConnection();
-$message = "";
-
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    // Get and clean inputs
-    $username = trim($_POST["username"]);
-    $email    = trim($_POST["email"]);
-    $password = $_POST["password"];
-
-    // Basic validation
-    if (empty($username) || empty($email) || empty($password)) {
-        $message = "All fields are required.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $message = "Invalid email format.";
-    } else {
-        // Hash the password (IMPORTANT for security)
-        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-
-        // Prepared statement to prevent SQL injection
-        $stmt = $conn->prepare(
-            "INSERT INTO users (username, email, password) VALUES (?, ?, ?)"
-        );
-        $stmt->bind_param("sss", $username, $email, $hashedPassword);
-
-        if ($stmt->execute()) {
-            $message = "Account created successfully!";
-        } else {
-            $message = "Error: " . $stmt->error;
-        }
-
-        $stmt->close();
-    }
-}
-
-$conn->close();
-?>
-
-<!DOCTYPE html>
-<html>
-<head><title>Register</title></head>
-<body>
-    <h2>Create Account</h2>
-    <?php if ($message) echo "<p>$message</p>"; ?>
-
-    <form method="POST" action="register.php">
-        <label>Username:</label><br>
-        <input type="text" name="username" required><br><br>
-
-        <label>Email:</label><br>
-        <input type="email" name="email" required><br><br>
-
-        <label>Password:</label><br>
-        <input type="password" name="password" required><br><br>
-
-        <button type="submit">Register</button>
+<div class="max-w-md mx-auto px-4 py-16">
+  <div class="bg-white rounded-2xl card-shadow p-8 border border-gray-100">
+    <h1 class="text-2xl font-bold text-gray-900 mb-2">Create your account</h1>
+    <p class="text-sm text-gray-500 mb-6">Join CovoitGo in less than a minute.</p>
+    <form method="post" action="traitements/register.php" class="space-y-4">
+      <div><label class="text-sm text-gray-600 mb-1 block">Full name</label><input name="name" required class="w-full bg-gray-bg border border-gray-200 rounded-xl px-4 py-3 text-sm"></div>
+      <div><label class="text-sm text-gray-600 mb-1 block">Email</label><input type="email" name="email" required class="w-full bg-gray-bg border border-gray-200 rounded-xl px-4 py-3 text-sm"></div>
+      <div><label class="text-sm text-gray-600 mb-1 block">Phone</label><input name="phone" required class="w-full bg-gray-bg border border-gray-200 rounded-xl px-4 py-3 text-sm"></div>
+      <div><label class="text-sm text-gray-600 mb-1 block">Password</label><input type="password" name="password" required class="w-full bg-gray-bg border border-gray-200 rounded-xl px-4 py-3 text-sm"></div>
+      <div>
+        <label class="text-sm text-gray-600 mb-1 block">Account type</label>
+        <select name="type" class="w-full bg-gray-bg border border-gray-200 rounded-xl px-4 py-3 text-sm">
+          <option value="Passager">Passenger</option>
+          <option value="Conducteur">Driver</option>
+        </select>
+      </div>
+      <button type="submit" class="w-full bg-primary text-white font-semibold py-3 rounded-xl">Register</button>
     </form>
-</body>
-</html>
+    <p class="text-sm text-gray-500 mt-6 text-center">Already have an account? <a href="index.php?page=login" class="text-primary font-medium">Log in</a></p>
+  </div>
+</div>
