@@ -6,22 +6,27 @@ $page = $_GET['page'] ?? 'home';
 
 $files = [
     'home'                => 'pages/home.php',
+    'search'              => 'pages/trips.php',
+    'trip-details'        => 'pages/trip_details.php',
     'login'               => 'pages/login.php',
     'register'            => 'pages/register.php',
     'logout'              => 'pages/logout.php',
-    'search'              => 'pages/trip.php',
-    'trip-details'        => 'pages/trip.php',
-    'passenger-dashboard' => 'pages/dashbord.php',
-    'driver-dashboard'    => 'pages/dashbord.php',
+    'passenger-dashboard' => 'pages/passenger_dashboard.php',
+    'driver-dashboard'    => 'pages/driver_dashboard.php',
 ];
 
-if (!isset($files[$page])) $page = 'home';
+if (!isset($files[$page])) {
+    $page = 'home';
+}
 
 ob_start();
 require __DIR__ . '/' . $files[$page];
 $content = ob_get_clean();
 
-$user = isset($_SESSION['id_user']) ? get_user($_SESSION['id_user']) : null;
+$user = null;
+if (isset($_SESSION['id_user'])) {
+    $user = get_user($_SESSION['id_user']);
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -50,7 +55,7 @@ $user = isset($_SESSION['id_user']) ? get_user($_SESSION['id_user']) : null;
     };
   </script>
 </head>
-<body class="text-gray-800 antialiased">
+<body class="text-gray-800 antialiased flex flex-col min-h-screen">
 
   <nav class="bg-white border-b border-gray-100 sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -61,14 +66,20 @@ $user = isset($_SESSION['id_user']) ? get_user($_SESSION['id_user']) : null;
           </div>
           <span class="text-xl font-bold text-gray-900">Covoit<span class="text-primary">Go</span></span>
         </div>
+
         <div class="hidden md:flex items-center gap-6 text-sm font-medium">
           <a href="index.php?page=home" class="<?= $page === 'home' ? 'text-primary' : 'text-gray-600 hover:text-primary' ?> transition-all">Home</a>
           <a href="index.php?page=search" class="<?= $page === 'search' ? 'text-primary' : 'text-gray-600 hover:text-primary' ?> transition-all">Find a Ride</a>
-          <?php if ($user): ?>
+
+          <?php if ($user && $user['type'] === 'Passager'): ?>
             <a href="index.php?page=passenger-dashboard" class="<?= $page === 'passenger-dashboard' ? 'text-primary' : 'text-gray-600 hover:text-primary' ?> transition-all">Dashboard</a>
+          <?php endif; ?>
+
+          <?php if ($user && $user['type'] === 'Conducteur'): ?>
             <a href="index.php?page=driver-dashboard" class="<?= $page === 'driver-dashboard' ? 'text-primary' : 'text-gray-600 hover:text-primary' ?> transition-all">Driver</a>
           <?php endif; ?>
         </div>
+
         <div class="flex items-center gap-3">
           <?php if ($user): ?>
             <div class="hidden sm:flex items-center gap-2 bg-gray-bg rounded-full px-3 py-1.5">
@@ -87,9 +98,11 @@ $user = isset($_SESSION['id_user']) ? get_user($_SESSION['id_user']) : null;
     </div>
   </nav>
 
-  <?= $content ?>
+  <main class="flex-grow">
+    <?= $content ?>
+  </main>
 
-  <footer class="bg-white border-t border-gray-100 mt-16">
+  <footer class="bg-white border-t border-gray-100 mt-16 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
         <div>
