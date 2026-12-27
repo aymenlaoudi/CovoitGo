@@ -1,54 +1,12 @@
-<?php
-session_start();
-require_once "src/db.php";
-$conn = getConnection();
-
-$message = "";
-
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $email    = trim($_POST["email"]);
-    $password = $_POST["password"];
-
-    $stmt = $conn->prepare(
-        "SELECT id, username, password FROM users WHERE email = ?"
-    );
-    $stmt->bind_param("s", $email);
-    $stmt->execute();
-    $result = $stmt->get_result();
-
-    if ($row = $result->fetch_assoc()) {
-        // Verify hashed password
-        if (password_verify($password, $row["password"])) {
-            $_SESSION["user_id"]  = $row["id"];
-            $_SESSION["username"] = $row["username"];
-            header("Location: dashboard.php");
-            exit;
-        } else {
-            $message = "Wrong password.";
-        }
-    } else {
-        $message = "No account found with that email.";
-    }
-    $stmt->close();
-}
-$conn->close();
-?>
-
-<!DOCTYPE html>
-<html>
-<head><title>Login</title></head>
-<body>
-    <h2>Login</h2>
-    <?php if ($message) echo "<p>$message</p>"; ?>
-
-    <form method="POST" action="login.php">
-        <label>Email:</label><br>
-        <input type="email" name="email" required><br><br>
-
-        <label>Password:</label><br>
-        <input type="password" name="password" required><br><br>
-
-        <button type="submit">Login</button>
+<div class="max-w-md mx-auto px-4 py-16">
+  <div class="bg-white rounded-2xl card-shadow p-8 border border-gray-100">
+    <h1 class="text-2xl font-bold text-gray-900 mb-2">Welcome back</h1>
+    <p class="text-sm text-gray-500 mb-6">Log in to book trips or publish your own.</p>
+    <form method="post" action="traitements/login.php" class="space-y-4">
+      <div><label class="text-sm text-gray-600 mb-1 block">Email</label><input type="email" name="email" required class="w-full bg-gray-bg border border-gray-200 rounded-xl px-4 py-3 text-sm"></div>
+      <div><label class="text-sm text-gray-600 mb-1 block">Password</label><input type="password" name="password" required class="w-full bg-gray-bg border border-gray-200 rounded-xl px-4 py-3 text-sm"></div>
+      <button type="submit" class="w-full bg-primary text-white font-semibold py-3 rounded-xl">Log in</button>
     </form>
-</body>
-</html>
+    <p class="text-sm text-gray-500 mt-6 text-center">No account? <a href="index.php?page=register" class="text-primary font-medium">Register</a></p>
+  </div>
+</div>
