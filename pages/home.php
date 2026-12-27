@@ -1,8 +1,12 @@
 <?php
+// =====================================================
+// pages/home.php — Landing page
+// =====================================================
+
 $cities   = get_cities();
 $trips    = get_trips();
-$featured = array_slice($trips, 0, 3, true);
 $reviews  = get_latest_reviews(3);
+$featured = array_slice($trips, 0, 3, true); // first 3 trips
 ?>
 
 <section class="relative overflow-hidden bg-gradient-to-br from-primary-light via-white to-white">
@@ -27,6 +31,7 @@ $reviews  = get_latest_reviews(3);
           </a>
         </div>
       </div>
+
       <div class="relative">
         <div class="bg-white rounded-2xl card-shadow p-6 border border-gray-100">
           <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
@@ -40,14 +45,18 @@ $reviews  = get_latest_reviews(3);
                   <label class="text-xs text-gray-500 mb-1 block">From</label>
                   <select name="from" class="w-full bg-gray-bg border border-gray-200 rounded-xl px-3 py-2.5 text-sm">
                     <option value="">Any city</option>
-                    <?php foreach ($cities as $c): ?><option value="<?= e($c) ?>"><?= e($c) ?></option><?php endforeach; ?>
+                    <?php foreach ($cities as $city): ?>
+                      <option value="<?= e($city) ?>"><?= e($city) ?></option>
+                    <?php endforeach; ?>
                   </select>
                 </div>
                 <div>
                   <label class="text-xs text-gray-500 mb-1 block">To</label>
                   <select name="to" class="w-full bg-gray-bg border border-gray-200 rounded-xl px-3 py-2.5 text-sm">
                     <option value="">Any city</option>
-                    <?php foreach ($cities as $c): ?><option value="<?= e($c) ?>"><?= e($c) ?></option><?php endforeach; ?>
+                    <?php foreach ($cities as $city): ?>
+                      <option value="<?= e($city) ?>"><?= e($city) ?></option>
+                    <?php endforeach; ?>
                   </select>
                 </div>
               </div>
@@ -86,8 +95,13 @@ $reviews  = get_latest_reviews(3);
     </a>
   </div>
   <div class="grid md:grid-cols-3 gap-6">
-    <?php if (empty($featured)): ?><p class="text-gray-500 text-sm">No trips available yet.</p>
-    <?php else: foreach ($featured as $id => $t) tripCard($id, $t); endif; ?>
+    <?php if (empty($featured)): ?>
+      <p class="text-gray-500 text-sm">No trips available yet.</p>
+    <?php else: ?>
+      <?php foreach ($featured as $id => $trip): ?>
+        <?php tripCard($id, $trip); ?>
+      <?php endforeach; ?>
+    <?php endif; ?>
   </div>
 </section>
 
@@ -123,11 +137,21 @@ $reviews  = get_latest_reviews(3);
     <p class="text-gray-500 mt-2 text-sm">The best way to travel across Morocco</p>
   </div>
   <div class="grid md:grid-cols-4 gap-6">
-    <?php foreach ([['wallet','Save Money','Split fuel and toll costs with fellow travelers.'],['shield-check','Verified Drivers','All drivers are rated and reviewed by passengers.'],['leaf','Eco-Friendly','Fewer cars on the road means less CO2 emissions.'],['clock','Flexible','Choose from hundreds of trips daily across Morocco.']] as $f): ?>
+    <?php
+      $features = [
+        ['icon' => 'wallet',       'title' => 'Save Money',       'desc' => 'Split fuel and toll costs with fellow travelers.'],
+        ['icon' => 'shield-check', 'title' => 'Verified Drivers', 'desc' => 'All drivers are rated and reviewed by passengers.'],
+        ['icon' => 'leaf',         'title' => 'Eco-Friendly',     'desc' => 'Fewer cars on the road means less CO2 emissions.'],
+        ['icon' => 'clock',        'title' => 'Flexible',         'desc' => 'Choose from hundreds of trips daily across Morocco.'],
+      ];
+    ?>
+    <?php foreach ($features as $feature): ?>
       <div class="bg-white rounded-2xl card-shadow p-6 border border-gray-100 hover-lift transition-all">
-        <div class="w-11 h-11 rounded-xl bg-primary-light flex items-center justify-center mb-4"><i data-lucide="<?= $f[0] ?>" class="w-5 h-5 text-primary"></i></div>
-        <h3 class="font-semibold text-gray-900 mb-1.5 text-sm"><?= $f[1] ?></h3>
-        <p class="text-xs text-gray-500 leading-relaxed"><?= $f[2] ?></p>
+        <div class="w-11 h-11 rounded-xl bg-primary-light flex items-center justify-center mb-4">
+          <i data-lucide="<?= $feature['icon'] ?>" class="w-5 h-5 text-primary"></i>
+        </div>
+        <h3 class="font-semibold text-gray-900 mb-1.5 text-sm"><?= $feature['title'] ?></h3>
+        <p class="text-xs text-gray-500 leading-relaxed"><?= $feature['desc'] ?></p>
       </div>
     <?php endforeach; ?>
   </div>
@@ -140,19 +164,24 @@ $reviews  = get_latest_reviews(3);
       <p class="text-gray-500 mt-2 text-sm">Real reviews from real users</p>
     </div>
     <div class="grid md:grid-cols-3 gap-6">
-      <?php if (empty($reviews)): ?><p class="text-gray-500 text-sm">No reviews yet.</p>
-      <?php else: foreach ($reviews as $r): ?>
-        <div class="bg-gray-bg rounded-2xl p-6">
-          <p class="text-sm text-gray-700 leading-relaxed mb-4">"<?= e($r['comment']) ?>"</p>
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-primary-light flex items-center justify-center"><i data-lucide="user" class="w-4 h-4 text-primary"></i></div>
-            <div>
-              <p class="text-sm font-medium text-gray-900"><?= e($r['author_name']) ?></p>
-              <p class="text-xs text-gray-400">Passenger</p>
+      <?php if (empty($reviews)): ?>
+        <p class="text-gray-500 text-sm">No reviews yet.</p>
+      <?php else: ?>
+        <?php foreach ($reviews as $review): ?>
+          <div class="bg-gray-bg rounded-2xl p-6">
+            <p class="text-sm text-gray-700 leading-relaxed mb-4">"<?= e($review['comment']) ?>"</p>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-primary-light flex items-center justify-center">
+                <i data-lucide="user" class="w-4 h-4 text-primary"></i>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-gray-900"><?= e($review['author_name']) ?></p>
+                <p class="text-xs text-gray-400">Passenger</p>
+              </div>
             </div>
           </div>
-        </div>
-      <?php endforeach; endif; ?>
+        <?php endforeach; ?>
+      <?php endif; ?>
     </div>
   </div>
 </section>
