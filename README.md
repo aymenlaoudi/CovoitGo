@@ -1,62 +1,59 @@
-# CovoitGo 🚗
+# CovoitGo
 
-CovoitGo is a simple carpooling web application built with **PHP**, **MySQL (MySQLi)** and **Docker**.  
-It allows users to search for rides, book seats, publish trips as a driver, and leave reviews.
+CovoitGo is a carpooling web application I built to practice PHP, MySQL, MySQLi and Docker.  
+Users can search for trips, book seats, publish rides as drivers, and leave reviews after travelling.
 
----
-
-## Features
-
-- **Visitor**
-  - Search for trips by city, date, price, and seats
-  - View trip details and reviews
-  - Register a new account
-  - Log in
-
-- **Passenger**
-  - Book a trip and choose the number of seats
-  - View "My Reservations"
-  - Leave a review after a confirmed trip that has passed
-  - Log out
-
-- **Driver**
-  - Publish a new trip
-  - Edit or delete their own trips
-  - View received reservations
-  - Change reservation status (`pending`, `confirmed`, `cancelled`)
-  - Log out
+The project is fully dockerized: one container for MySQL, one for phpMyAdmin, and one for PHP + Apache.
 
 ---
 
-## Project Structure
+## Technologies utilisées
+ 
+- **PHP** : développement Back-End
+- **MySQL** : base de données relationnelle
+- **MySQLi** : connexion et requêtes préparées entre PHP et MySQL
+- **HTML / CSS** : interface, à partir d'un template gratuit
+- **Apache** : serveur web
+- **Docker et Docker Compose** : exécution du projet dans des conteneurs
+- **phpMyAdmin** : gestion de la base de données
+- **Git et GitHub** : gestion de versions et partage du code
+ 
 
-```text
-CovoitGo/
-├── index.php                  # Router + shared layout (navbar, footer, toast)
-├── style.css                  # Custom CSS
-├── Dockerfile                 # PHP 8.2 + Apache + MySQLi extension
-├── docker-compose.yml         # MySQL + phpMyAdmin + PHP services
-├── co_data.sql                # Database schema + test data
-├── config/
-│   └── db.php                 # MySQLi connection (uses environment variables)
-├── pages/                     # Frontend (display + simple SELECT queries)
-│   ├── data.php               # Shared helper functions
-│   ├── home.php               # Home page
-│   ├── trips.php              # Search page
-│   ├── trip_details.php       # Trip details + booking + review forms
-│   ├── passenger_dashboard.php# Passenger reservations
-│   ├── driver_dashboard.php   # Driver trips + received reservations
-│   ├── login.php              # Login form
-│   ├── register.php           # Register form
-│   └── logout.php             # Destroys session
-└── traitements/               # Backend (form processing)
-    ├── login.php
-    ├── register.php
-    ├── logout.php
-    ├── search-ride.php
-    ├── reserve-ride.php
-    ├── review.php
-    ├── publish-trip.php
-    ├── modify-trip.php
-    ├── delete-trip.php
-    └── reservation_status.php
+## What the app can do
+
+The app has 3 kinds of users:
+
+**Visitor (not logged in)**
+- Search trips by departure city, destination, date, max price, and minimum seats
+- View trip details and existing reviews
+- Register a new account
+- Log in
+
+**Passenger**
+- Book a trip and choose how many seats they want
+- See all their bookings in "My Reservations"
+- Leave a review only if the reservation is confirmed and the trip date has passed
+- Log out
+
+**Driver**
+- Publish new trips
+- Edit or delete their own trips
+- See reservations received on their trips
+- Change reservation status: pending / confirmed / cancelled
+- Log out
+
+---
+
+## Project rules
+
+These rules are enforced in the backend code:
+
+- A driver cannot book their own trip.
+- A passenger cannot book more seats than are currently available.
+- A passenger cannot have two active bookings on the same trip.
+- A review is only allowed if the reservation is `confirmed` and the trip date is in the past.
+- Only the driver who published a trip can edit or delete it.
+- Only the driver who owns the trip can change a reservation status.
+- Passengers cannot open the driver dashboard, and drivers cannot open the passenger dashboard.
+
+---
