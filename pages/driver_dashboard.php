@@ -1,7 +1,4 @@
 <?php
-// =====================================================
-// pages/driver_dashboard.php — Driver dashboard (Interface)
-// =====================================================
 
 require_login();
 global $conn;
