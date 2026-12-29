@@ -10,7 +10,7 @@ services:
       MYSQL_PASSWORD: ss071234
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./traitements/co_data.sql:/docker-entrypoint-initdb.d/co_data.sql
+      - .co_data.sql:/docker-entrypoint-initdb.d/co_data.sql
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD"]
       interval: 5s
